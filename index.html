@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Productiva - Personal Productivity Tracker</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header">
+
+    <div class="logo">
+        📊 Productiva
+    </div>
+
+
+    <nav>
+
+        <a href="#dashboard">
+            Dashboard
+        </a>
+
+        <a href="#addActivity">
+            Add Activity
+        </a>
+
+        <a href="#activities">
+            Activities
+        </a>
+
+        <a href="#analytics">
+            Analytics
+        </a>
+
+    </nav>
+
+
+    <button
+        type="button"
+        id="themeBtn"
+        class="theme-btn"
+        onclick="toggleTheme()"
+    >
+        🌙
+    </button>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="container">
+
+
+    <!-- =================================================
+         HERO
+    ================================================= -->
+
+    <section class="hero">
+
+        <div>
+
+            <h1>
+                Manage Your Time.
+                <br>
+                Improve Your Productivity.
+            </h1>
+
+            <p>
+                Track your daily activities, analyze your
+                performance and build better habits.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         DASHBOARD
+    ================================================= -->
+
+    <section
+        id="dashboard"
+        class="dashboard-section"
+    >
+
+        <div class="section-heading">
+
+            <h2>
+                📊 Productivity Dashboard
+            </h2>
+
+            <p>
+                Your productivity overview
+            </p>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ⏱️
+                </div>
+
+                <div
+                    id="todayHours"
+                    class="stat-number"
+                >
+                    0h
+                </div>
+
+                <div class="stat-label">
+                    Today's Productive Time
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ✅
+                </div>
+
+                <div
+                    id="completedToday"
+                    class="stat-number"
+                >
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Completed Today
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📋
+                </div>
+
+                <div
+                    id="totalActivities"
+                    class="stat-number"
+                >
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Total Activities
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📈
+                </div>
+
+                <div
+                    id="productivityScore"
+                    class="stat-number"
+                >
+                    0%
+                </div>
+
+                <div class="stat-label">
+                    Productivity Score
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🔥
+                </div>
+
+                <div
+                    id="streak"
+                    class="stat-number"
+                >
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Day Streak
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🎯
+                </div>
+
+                <div
+                    id="goalProgress"
+                    class="stat-number"
+                >
+                    0%
+                </div>
+
+                <div class="stat-label">
+                    Daily Goal
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- DAILY GOAL -->
+
+        <div class="goal-card">
+
+            <div class="goal-header">
+
+                <div>
+
+                    <h3>
+                        🎯 Today's Goal
+                    </h3>
+
+                    <p>
+                        Productive time target
+                    </p>
+
+                </div>
+
+
+                <strong id="goalText">
+                    0 / 4 hours
+                </strong>
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div
+                    id="goalProgressBar"
+                    class="progress"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         ADD ACTIVITY
+    ================================================= -->
+
+    <section
+        id="addActivity"
+        class="add-section"
+    >
+
+        <div class="section-heading">
+
+            <h2>
+                ➕ Add Productivity Activity
+            </h2>
+
+            <p>
+                Record how you spent your time.
+            </p>
+
+        </div>
+
+
+        <form
+            id="activityForm"
+            class="activity-form"
+        >
+
+
+            <div class="form-group">
+
+                <label for="activityName">
+                    Activity Name
+                </label>
+
+                <input
+                    type="text"
+                    id="activityName"
+                    placeholder="Example: Complete Java assignment"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="category">
+                    Category
+                </label>
+
+                <select id="category">
+
+                    <option value="Study">
+                        📚 Study
+                    </option>
+
+                    <option value="Work">
+                        💼 Work
+                    </option>
+
+                    <option value="Coding">
+                        💻 Coding
+                    </option>
+
+                    <option value="Exercise">
+                        🏃 Exercise
+                    </option>
+
+                    <option value="Personal">
+                        🏠 Personal
+                    </option>
+
+                    <option value="Other">
+                        📌 Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="activityDate">
+                    Date
+                </label>
+
+                <input
+                    type="date"
+                    id="activityDate"
+                    required
+                >
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="hours">
+                    Hours
+                </label>
+
+                <input
+                    type="number"
+                    id="hours"
+                    min="0"
+                    max="24"
+                    value="0"
+                    required
+                >
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="minutes">
+                    Minutes
+                </label>
+
+                <input
+                    type="number"
+                    id="minutes"
+                    min="0"
+                    max="59"
+                    value="30"
+                    required
+                >
+
+            </div>
+
+
+
+            <div class="form-group full-width">
+
+                <label for="notes">
+                    Notes
+                </label>
+
+                <textarea
+                    id="notes"
+                    placeholder="Optional notes..."
+                    maxlength="250"
+                ></textarea>
+
+            </div>
+
+
+
+            <div class="form-buttons">
+
+                <button
+                    type="submit"
+                    id="saveActivityBtn"
+                    class="primary-btn"
+                >
+                    ➕ Add Activity
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelEditBtn"
+                    class="secondary-btn hidden"
+                    onclick="cancelEdit()"
+                >
+                    Cancel Edit
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </section>
+
+
+
+    <!-- =================================================
+         ACTIVITY MANAGEMENT
+    ================================================= -->
+
+    <section
+        id="activities"
+        class="activities-section"
+    >
+
+        <div class="section-title-row">
+
+            <div>
+
+                <h2>
+                    📋 Activity Management
+                </h2>
+
+                <p>
+                    Manage your productivity activities.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="filters">
+
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="🔍 Search activities..."
+                    oninput="displayActivities()"
+                >
+
+            </div>
+
+
+
+            <select
+                id="categoryFilter"
+                onchange="displayActivities()"
+            >
+
+                <option value="All">
+                    All Categories
+                </option>
+
+                <option value="Study">
+                    📚 Study
+                </option>
+
+                <option value="Work">
+                    💼 Work
+                </option>
+
+                <option value="Coding">
+                    💻 Coding
+                </option>
+
+                <option value="Exercise">
+                    🏃 Exercise
+                </option>
+
+                <option value="Personal">
+                    🏠 Personal
+                </option>
+
+                <option value="Other">
+                    📌 Other
+                </option>
+
+            </select>
+
+
+
+            <select
+                id="statusFilter"
+                onchange="displayActivities()"
+            >
+
+                <option value="All">
+                    All Status
+                </option>
+
+                <option value="Completed">
+                    Completed
+                </option>
+
+                <option value="Pending">
+                    Pending
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <div
+            id="activitiesList"
+            class="activities-list"
+        >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         ANALYTICS
+    ================================================= -->
+
+    <section
+        id="analytics"
+        class="analytics-section"
+    >
+
+        <div class="section-heading">
+
+            <h2>
+                📈 Productivity Analytics
+            </h2>
+
+            <p>
+                Understand where your time goes.
+            </p>
+
+        </div>
+
+
+
+        <!-- WEEKLY ANALYTICS -->
+
+        <div class="analytics-card">
+
+            <div class="analytics-title">
+
+                <h3>
+                    📅 Last 7 Days
+                </h3>
+
+                <span>
+                    Hours spent
+                </span>
+
+            </div>
+
+
+            <div
+                id="weeklyChart"
+                class="weekly-chart"
+            >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CATEGORY ANALYTICS -->
+
+        <div class="analytics-card">
+
+            <div class="analytics-title">
+
+                <h3>
+                    📂 Category Distribution
+                </h3>
+
+                <span>
+                    Productive hours
+                </span>
+
+            </div>
+
+
+            <div
+                id="categoryChart"
+                class="category-chart"
+            >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- INSIGHTS -->
+
+        <div class="insights-card">
+
+            <h3>
+                💡 Productivity Insights
+            </h3>
+
+
+            <div
+                id="insights"
+                class="insights"
+            >
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         HISTORY
+    ================================================= -->
+
+    <section class="history-section">
+
+        <div class="section-title-row">
+
+            <div>
+
+                <h2>
+                    🗂️ Productivity Summary
+                </h2>
+
+                <p>
+                    Your overall activity record.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="danger-btn"
+                onclick="clearAllData()"
+            >
+                🗑️ Clear All Data
+            </button>
+
+        </div>
+
+
+        <div class="summary-grid">
+
+
+            <div class="summary-box">
+
+                <span>
+                    Most Productive Category
+                </span>
+
+                <strong id="topCategory">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <span>
+                    Total Time
+                </span>
+
+                <strong id="overallTime">
+                    0h 0m
+                </strong>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <span>
+                    Average Activity Time
+                </span>
+
+                <strong id="averageTime">
+                    0m
+                </strong>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <span>
+                    Completion Rate
+                </span>
+
+                <strong id="completionRate">
+                    0%
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         PRODUCTIVITY TIPS
+    ================================================= -->
+
+    <section class="tips-section">
+
+        <h2>
+            💡 Productivity Tips
+        </h2>
+
+
+        <div class="tips-grid">
+
+
+            <div class="tip-card">
+
+                <div class="tip-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    Set Clear Goals
+                </h3>
+
+                <p>
+                    Define exactly what you want to
+                    accomplish before starting.
+                </p>
+
+            </div>
+
+
+
+            <div class="tip-card">
+
+                <div class="tip-icon">
+                    📱
+                </div>
+
+                <h3>
+                    Reduce Distractions
+                </h3>
+
+                <p>
+                    Keep unnecessary notifications and
+                    distractions away while working.
+                </p>
+
+            </div>
+
+
+
+            <div class="tip-card">
+
+                <div class="tip-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Analyze Your Time
+                </h3>
+
+                <p>
+                    Review your analytics regularly to
+                    identify where your time is going.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     NOTIFICATION
+===================================================== -->
+
+<div
+    id="notification"
+    class="notification"
+>
+    Notification
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-logo">
+        📊 Productiva
+    </div>
+
+    <p>
+        Manage your time. Analyze your habits.
+        Improve your productivity.
+    </p>
+
+    <p>
+        © 2026 Productiva
+    </p>
+
+</footer>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
